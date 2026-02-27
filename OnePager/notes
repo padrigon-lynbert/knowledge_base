@@ -1,0 +1,18 @@
+// this is natural search
+    // data.results.forEach(item => {
+    //     const li = document.createElement('li');
+    //     li.textContent = item;
+    //     results.appendChild(li);
+    // });
+
+    // data.results.forEach(item => {
+    //     const li = document.createElement('li');
+    //     li.textContent = item;
+    //     li.classList.add('result-item');
+
+    //     li.addEventListener('click', () => {
+    //         console.log('You clicked:', item);
+    //     });
+
+    //     results.appendChild(li);
+    // });

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<style>
+
+</style>
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/kb.css">
+    <title>kb</title>
+</head>
+<body>
+    <input id="search" type="text" placeholder="Search:">
+    
+    <div class="layout">
+            <div class="left">
+                <ol id="results"></ol>
+            </div>
+
+            <div class="right">
+                <h4>Filters</h4>
+                <div id="checkbox"></div>
+            </div>
+        </div>
+    
+</body>
+<script src="/static/kb.js"></script>
+<script src="/static/checkbox.js"></script>
+</html>
