@@ -36,3 +36,28 @@
     flex: 1.3;
 }
 
+/* scroll checkbox*/
+#checkbox {
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+.layout {
+    display: flex;
+    gap: 20px;
+    height: 80vh;   /* define total vertical space */
+}
+
+.left {
+    flex: 3;
+    overflow-y: auto;
+}
+
+/* tab in the details */
+.detail-box {
+    margin-top: 8px;
+}
+
+.detail-row {
+    padding-left: 20px;   /* this is your “tab” */
+}

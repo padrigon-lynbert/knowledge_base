@@ -1,6 +1,40 @@
 const search = document.getElementById('search');
 const results = document.getElementById('results');
 
+let selectedCompany = null;
+let selectedDetailBox = null;
+
+function renderDetails() {
+
+    if (!selectedCompany || !selectedDetailBox) return;
+
+    selectedDetailBox.innerHTML = '';
+
+    for (const key in selectedCompany) {
+        if (key === 'Compay') continue; //dont output company
+
+        const checkboxes = document.querySelectorAll('#checkbox input');
+        console.log(checkboxes.length);
+
+        let show = false;
+        for (let i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked && checkboxes[i].value === key) {
+                show = true;
+                break;
+            }
+        }
+
+        if (!show) continue;
+
+        const value = selectedCompany[key] === null ? 'N/A' : selectedCompany[key];
+
+        const row = document.createElement('div');
+        row.textContent = `${key}: ${value}`;
+        row.classList.add('detail-row')
+        selectedDetailBox.appendChild(row);
+    }
+}
+
 search.addEventListener('input', async () => {
     const term = search.value;
 
@@ -34,20 +68,19 @@ search.addEventListener('input', async () => {
             const detailBox = document.createElement('div');
             detailBox.classList.add('detail-box');
 
-            for (const key in company) {
-                const value = company[key] === null ? 'N/A' : company[key];
-
-                const row = document.createElement('div');
-                row.textContent = `${key}: ${value}`;
-                detailBox.appendChild(row);
-            }
+            selectedCompany = company;
+            selectedDetailBox = detailBox;
 
             li.appendChild(detailBox);
+            renderDetails();
+
         });
-
         results.appendChild(li);
-
     });
+});
 
-
+document.getElementById('checkbox').addEventListener('change', (e) => {
+    if (e.target.tagName === 'INPUT') {
+        renderDetails();
+    }
 });
